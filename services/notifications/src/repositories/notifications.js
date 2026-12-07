@@ -2,7 +2,8 @@ import { getStore } from '@learnloop/shared/store';
 
 export async function listNotificationsForUser(userId) {
   const all = await getStore().read('notifications');
-  return all.filter((n) => n.user_id === userId);
+  // Agent drafts awaiting staff review (review_status set) are never shown to the learner.
+  return all.filter((n) => n.user_id === userId && !n.review_status);
 }
 
 export async function insertNotification(notification) {
